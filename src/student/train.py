@@ -74,12 +74,11 @@ def evaluate(model, loader, device, autocast, num_labels):
 
 def train(args):
     set_seed(args.seed)
-    split_seed = args.split_seed
     dataset, cfg = load_source_dataset(args.dataset)
     class_names = cfg["classes"]
     cache = load_teacher_cache(args.teacher_cache or f"data/teacher/{args.dataset}_train.jsonl")
     train_split, val_split = load_or_create_split(dataset, cfg, args.dataset, cache, args.k_shot,
-                                                  split_seed, args.split_dir, args.val_ratio)
+                                                  args.split_seed, args.split_dir, args.val_ratio)
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     if device.type == "cuda":

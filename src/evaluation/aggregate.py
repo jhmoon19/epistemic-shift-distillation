@@ -1,6 +1,6 @@
 """Aggregate per-run metrics over training seeds (104-108) and compare methods.
 
-Reads results/runs/<method>_<dataset>_<k1|full>_seed<seed>/metrics.csv (from src.evaluation.evaluate)
+Reads results/runs/<method>_<dataset>_<kK|full>_seed<seed>/metrics.csv (from src.evaluation.evaluate)
 and writes to results/:
 
     summary.csv         mean and sample SD per method / dataset / budget / slice

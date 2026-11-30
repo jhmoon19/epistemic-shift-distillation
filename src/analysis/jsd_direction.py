@@ -5,10 +5,10 @@ teacher shift is more informative. This script checks that assumption on the tra
 of a few-shot split. For every pair whose original the teacher classifies correctly, it asks
 whether the teacher's top-1 on the variant matches the variant's reassigned label:
 
-    label changed    teacher follows the new label  -> successful adaptation
-                     teacher keeps the old decision -> failed adaptation
-    label preserved  teacher keeps the label        -> successful preservation
-                     teacher moves away from it     -> failed preservation (unwanted shift)
+    label changed    teacher predicts the new label        -> successful adaptation
+                     teacher does not                      -> failed adaptation
+    label preserved  teacher still predicts the label      -> successful preservation
+                     teacher moves to another label        -> failed preservation (unwanted shift)
 
 If JSD only measured useful change, failed preservation would have low JSD. It does not.
 
