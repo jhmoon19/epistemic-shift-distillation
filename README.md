@@ -18,7 +18,7 @@ both versions, and the student (NeoBERT) is distilled on the resulting pairs.
 
 Datasets: Banking77 (77 intents) and SST-5 (5 sentiment classes).
 
-**Highlights** (details and confidence intervals under [Results](#results))
+**Highlights** (details under [Results](#results))
 
 - With few labels, ESD beats standard fine-tuning by a wide margin on SST-5 (8 examples per
   class: macro-F1 22.3 → 40.9) and modestly on Banking77 (up to 4 examples per class).
@@ -26,8 +26,7 @@ Datasets: Banking77 (77 intents) and SST-5 (5 sentiment classes).
   90.9% of its accuracy, against 77.7% for standard fine-tuning.
 - The 222M student runs about 100× faster than the 70B teacher with 1/45 of the GPU memory,
   at 60–77% of the teacher's few-shot macro-F1.
-- Weighting pairs by the teacher's shift (JSD) adds nothing measurable; an analysis of why
-  is included.
+- Weighting pairs by the teacher's shift (JSD) adds nothing measurable in the ablation.
 
 ## Pipeline
 
@@ -92,7 +91,7 @@ split seed 42): CE and ESD at every label budget (Banking77 k = 1, 2, 4, 8, 16; 
 full data), and the five comparison conditions at the validation-selected budgets
 (Banking77 k = 1, SST-5 k = 8).
 
-**4. Evaluation** (`src/evaluation/`, `src/analysis/`)
+**4. Evaluation** (`src/evaluation/`)
 
 Every model is tested on three sets:
 
@@ -106,8 +105,7 @@ Every model is tested on three sets:
 seeds and compares methods: differences are paired by training seed, with a 95% t-interval
 (df = 4) and an exact two-sided sign-flip test (with five seeds the smallest possible p is 0.0625).
 `benchmark.py` measures teacher and student latency, peak GPU memory and throughput on the same
-300 test sentences, and `src/analysis/jsd_direction.py` checks what the JSD weight actually
-rewards (see below).
+300 test sentences.
 
 ## Data
 
@@ -131,12 +129,11 @@ src/cda/          operator lexicon, candidate pool, generation, filtering, relab
 src/teacher/      Llama-3.3-70B class distributions and JSD
 src/student/      splits, training records, the five objectives, training loop
 src/evaluation/   evaluation on the three test sets, aggregation, efficiency benchmark
-src/analysis/     what the JSD weight rewards
 prompts/          generation prompts
 configs/          final hyperparameters
 splits/           the 13 data splits used in all runs
 jobs/             Eddie (SGE) job scripts and the run lists of all 180 runs
-results/          per-run metrics, aggregated tables, teacher metrics, efficiency, analysis
+results/          per-run metrics, aggregated tables, teacher metrics, efficiency
 data/samples/     a small sample of the released data
 docs/             the dissertation
 ```
@@ -166,7 +163,6 @@ python -m src.evaluation.evaluate --dataset banking77 \
     --checkpoint outputs/esd_banking77_k1_seed104/best_model --out results/runs/esd_banking77_k1_seed104
 python -m src.evaluation.aggregate
 python -m src.evaluation.benchmark --model teacher --dataset banking77 --out results/efficiency/teacher_banking77.json
-python -m src.analysis.jsd_direction --dataset banking77 --k_shot 1
 ```
 
 Stages 2–4 were run on the Edinburgh Eddie cluster (NVIDIA L40S 48GB) with Python 3.11,
@@ -178,8 +174,27 @@ Stage 1 only calls the OpenAI API and SBERT and was run locally with Python 3.13
 
 All numbers are in `results/`: per-run metrics in `results/runs/`, and `summary.csv`,
 `retention.csv`, `composition.csv` and `paired.csv` produced from them by `aggregate.py`.
-Macro-F1 (%) on the Original test set, mean ± SD over five training seeds. NC retention is
-accuracy on Natural Challenge relative to accuracy on Original (%).
+Macro-F1 (%) on the Original test set, mean (± SD) over five training seeds. NC retention is
+accuracy on Natural Challenge relative to accuracy on Original (%). Paired 95% confidence
+intervals and sign-flip p-values for every comparison are in `paired.csv`.
+
+**ESD vs. standard fine-tuning across label budgets** (k = labelled originals per class;
+Δ = ESD − CE)
+
+| Banking77 | 1 | 2 | 4 | 8 | 16 | full |
+|---|---|---|---|---|---|---|
+| CE | 36.1 | 54.3 | 65.0 | 78.0 | 83.0 | 92.9 |
+| ESD | 38.9 | 59.3 | 67.1 | 76.3 | 79.7 | 92.3 |
+| Δ | +2.8 | +4.9 | +2.1 | −1.7 | −3.3 | −0.6 |
+
+| SST-5 | 4 | 8 | 16 | 32 | 64 | 128 | full |
+|---|---|---|---|---|---|---|---|
+| CE | 13.4 | 22.3 | 27.9 | 35.0 | 41.8 | 48.4 | 54.7 |
+| ESD | 36.0 | 40.9 | 44.3 | 48.9 | 50.5 | 50.5 | 55.7 |
+| Δ | +22.6 | +18.5 | +16.4 | +13.9 | +8.7 | +2.1 | +1.0 |
+
+ESD helps most when labels are scarce and the gain shrinks as the budget grows; on Banking77
+it falls behind standard fine-tuning from k = 8.
 
 **Comparison conditions** at the selected budgets (Banking77 k = 1, SST-5 k = 8 per class)
 
@@ -197,24 +212,6 @@ With one example per class, distilling the originals alone is worse than plain f
 Banking77 (24.6 vs. 36.1); distilling the CDA pairs is what makes the teacher useful (NC retention
 73.8 → 90.9). Removing the JSD weight changes nothing measurable (+0.2 / −0.1 points on Original,
 sign-flip p ≥ 0.875 on all three test sets).
-
-**ESD vs. standard fine-tuning across label budgets** (k = labelled originals per class;
-Δ = ESD − CE with 95% CI)
-
-| Banking77 | 1 | 2 | 4 | 8 | 16 | full |
-|---|---|---|---|---|---|---|
-| CE | 36.1 | 54.3 | 65.0 | 78.0 | 83.0 | 92.9 |
-| ESD | 38.9 | 59.3 | 67.1 | 76.3 | 79.7 | 92.3 |
-| Δ | +2.8 [−1.8, 7.4] | +4.9 [2.8, 7.0] | +2.1 [0.4, 3.9] | −1.7 [−2.9, −0.6] | −3.3 [−4.2, −2.3] | −0.6 [−1.2, −0.1] |
-
-| SST-5 | 4 | 8 | 16 | 32 | 64 | 128 | full |
-|---|---|---|---|---|---|---|---|
-| CE | 13.4 | 22.3 | 27.9 | 35.0 | 41.8 | 48.4 | 54.7 |
-| ESD | 36.0 | 40.9 | 44.3 | 48.9 | 50.5 | 50.5 | 55.7 |
-| Δ | +22.6 [16.6, 28.6] | +18.5 [17.6, 19.4] | +16.4 [14.0, 18.8] | +13.9 [11.3, 16.5] | +8.7 [5.4, 12.0] | +2.1 [−1.5, 5.6] | +1.0 [−2.1, 4.0] |
-
-ESD helps most when labels are scarce and the gain shrinks as the budget grows; on Banking77
-it falls behind standard fine-tuning from k = 8.
 
 **Teacher vs. student** (`results/teacher/`, `results/efficiency/`)
 
@@ -239,21 +236,6 @@ Efficiency, Llama-3.3-70B (4-bit NF4) → NeoBERT (FP32), on one L40S and the sa
 
 The student is the ESD model at k = 1 / k = 8 (seed 104). The teacher is slower on Banking77
 because its prompt lists all 77 intents.
-
-**Why JSD weighting does not help** (`results/analysis/`)
-
-Training pairs whose original the teacher gets right, by whether the variant's label changed and
-whether the teacher's top-1 on the variant matches its reassigned label (mean JSD, share in brackets):
-
-| | Banking77 (k = 1) | SST-5 (k = 8) |
-|---|---|---|
-| Label changed, teacher follows | 0.585 (24%) | 0.650 (61%) |
-| Label changed, teacher does not follow | 0.194 (76%) | 0.160 (39%) |
-| Label preserved, teacher keeps it | 0.013 (90%) | 0.006 (89%) |
-| Label preserved, teacher moves away | 0.533 (10%) | 0.615 (11%) |
-
-JSD is high both for correct adaptations and for unwanted shifts, so w = 1 + γ·JSD up-weights
-both. A weight that uses the direction of the shift, not only its size, is the natural next step.
 
 ## Citation
 
