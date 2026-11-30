@@ -1,9 +1,11 @@
-#!/bin/sh
+#!/bin/bash
 # Student training on Eddie as an SGE array job: task i runs line i of a run list.
+#   mkdir -p logs
 #   qsub -t 1-65 jobs/train_student.sh jobs/runs/esd.txt        # ESD, all label budgets x seeds 104-108
 #   qsub -t 1-65 jobs/train_student.sh jobs/runs/ce.txt         # standard fine-tuning
 #   qsub -t 1-50 jobs/train_student.sh jobs/runs/ablations.txt  # KD-only, CDA+CE, CDA+KD, gamma=0, alpha=0
 #$ -N train_student
+#$ -S /bin/bash
 #$ -cwd
 #$ -o logs/
 #$ -e logs/

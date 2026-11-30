@@ -1,0 +1,51 @@
+{
+  "n_variants": 63254,
+  "n_shifted": 17206,
+  "shift_rate": 27.2,
+  "by_level": {
+    "L1": 25.99,
+    "L2": 27.66,
+    "L3": 29.39
+  },
+  "by_combo": {
+    "L2_NEG_CON": 29.77,
+    "L3_NEG_CON_EPI": 29.39,
+    "L1_NEG": 28.79,
+    "L2_CON_EPI": 26.67,
+    "L2_EPI_NEG": 26.54,
+    "L1_CON": 25.78,
+    "L1_EPI": 23.52
+  },
+  "top_transitions": [
+    {
+      "from": "get_physical_card",
+      "to": "change_pin",
+      "count": 426,
+      "share": 2.48
+    },
+    {
+      "from": "card_arrival",
+      "to": "card_delivery_estimate",
+      "count": 415,
+      "share": 2.41
+    },
+    {
+      "from": "transfer_not_received_by_recipient",
+      "to": "transfer_timing",
+      "count": 394,
+      "share": 2.29
+    },
+    {
+      "from": "balance_not_updated_after_bank_transfer",
+      "to": "transfer_timing",
+      "count": 339,
+      "share": 1.97
+    },
+    {
+      "from": "top_up_by_bank_transfer_charge",
+      "to": "transfer_fee_charged",
+      "count": 315,
+      "share": 1.83
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "n_variants": 4764,
+  "n_shifted": 1387,
+  "shift_rate": 29.11,
+  "by_level": {
+    "L1": 28.64,
+    "L2": 29.16,
+    "L3": 30.35
+  },
+  "by_combo": {
+    "L2_NEG_CON": 30.88,
+    "L1_NEG": 30.88,
+    "L3_NEG_CON_EPI": 30.35,
+    "L2_CON_EPI": 29.58,
+    "L1_CON": 29.23,
+    "L2_EPI_NEG": 27.02,
+    "L1_EPI": 25.86
+  },
+  "top_transitions": [
+    {
+      "from": "declined_transfer",
+      "to": "failed_transfer",
+      "count": 53,
+      "share": 3.82
+    },
+    {
+      "from": "fiat_currency_support",
+      "to": "supported_cards_and_currencies",
+      "count": 42,
+      "share": 3.03
+    },
+    {
+      "from": "transfer_not_received_by_recipient",
+      "to": "pending_transfer",
+      "count": 42,
+      "share": 3.03
+    },
+    {
+      "from": "automatic_top_up",
+      "to": "top_up_limits",
+      "count": 41,
+      "share": 2.96
+    },
+    {
+      "from": "card_payment_wrong_exchange_rate",
+      "to": "exchange_rate",
+      "count": 36,
+      "share": 2.6
+    }
+  ]
+}

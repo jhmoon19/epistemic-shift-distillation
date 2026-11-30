@@ -13,3 +13,4 @@ outputs/
 wandb/
 *.pt
 *.safetensors
+logs/

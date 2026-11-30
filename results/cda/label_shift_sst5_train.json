@@ -1,0 +1,51 @@
+{
+  "n_variants": 20549,
+  "n_shifted": 12036,
+  "shift_rate": 58.57,
+  "by_level": {
+    "L1": 56.24,
+    "L2": 58.87,
+    "L3": 64.32
+  },
+  "by_combo": {
+    "L3_NEG_CON_EPI": 64.32,
+    "L1_NEG": 64.18,
+    "L2_NEG_CON": 62.39,
+    "L2_EPI_NEG": 58.04,
+    "L2_CON_EPI": 56.19,
+    "L1_CON": 53.69,
+    "L1_EPI": 50.81
+  },
+  "top_transitions": [
+    {
+      "from": "very positive",
+      "to": "positive",
+      "count": 2628,
+      "share": 21.83
+    },
+    {
+      "from": "very negative",
+      "to": "negative",
+      "count": 2404,
+      "share": 19.97
+    },
+    {
+      "from": "neutral",
+      "to": "negative",
+      "count": 2137,
+      "share": 17.76
+    },
+    {
+      "from": "positive",
+      "to": "negative",
+      "count": 1034,
+      "share": 8.59
+    },
+    {
+      "from": "neutral",
+      "to": "positive",
+      "count": 936,
+      "share": 7.78
+    }
+  ]
+}
