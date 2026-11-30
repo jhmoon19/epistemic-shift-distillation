@@ -74,7 +74,7 @@ def evaluate(model, loader, device, autocast, num_labels):
 
 def train(args):
     set_seed(args.seed)
-    split_seed = args.seed if args.split_seed is None else args.split_seed
+    split_seed = args.split_seed
     dataset, cfg = load_source_dataset(args.dataset)
     class_names = cfg["classes"]
     cache = load_teacher_cache(args.teacher_cache or f"data/teacher/{args.dataset}_train.jsonl")
@@ -166,7 +166,7 @@ def main():
     p.add_argument("--dataset", choices=["banking77", "sst5"], required=True)
     p.add_argument("--k_shot", type=int, required=True, help="originals per class; 0 = full data")
     p.add_argument("--seed", type=int, default=42)
-    p.add_argument("--split_seed", type=int, default=None, help="defaults to --seed")
+    p.add_argument("--split_seed", type=int, default=42, help="seed of the data split (shared by all training seeds)")
     p.add_argument("--preset", action="store_true", help="use the final hyperparameters in configs/final.json")
     p.add_argument("--learning_rate", type=float)
     p.add_argument("--batch_size", type=int)
@@ -175,7 +175,7 @@ def main():
     p.add_argument("--gamma", type=float, help="ESD pair-weight slope; 0 = unweighted")
     p.add_argument("--epochs", type=int, default=50)
     p.add_argument("--patience", type=int)
-    p.add_argument("--eval_batch_size", type=int, default=256)
+    p.add_argument("--eval_batch_size", type=int, default=64)
     p.add_argument("--weight_decay", type=float, default=0.01)
     p.add_argument("--warmup_ratio", type=float, default=0.1)
     p.add_argument("--max_grad_norm", type=float, default=1.0)
@@ -192,7 +192,7 @@ def main():
     # Explicit flags take precedence over the preset, the preset over the defaults.
     preset = {}
     if args.preset:
-        family = "ce" if args.method in ("ce", "cda_ce") else "esd"
+        family = "ce" if args.method == "ce" else "esd"
         preset = json.loads(PRESETS.read_text())[family][args.dataset]["full" if args.k_shot == 0 else "few"]
     for key, value in {**DEFAULTS, **preset}.items():
         if getattr(args, key) is None:

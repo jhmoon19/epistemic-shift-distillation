@@ -65,8 +65,13 @@ KL(teacher_T ‖ student_T)·T², and α and T decay from (α_init, T_init) to (
 
 `losses.py` holds all five objectives; `data.py` builds the splits and the training records;
 `train.py` runs training with early stopping on validation macro-F1. The final hyperparameters
-(Table B.1) are in `configs/final.json` and are applied with `--preset`; the unweighted ablation
-is `--method esd --gamma 0`. Results are reported over seeds 104–108.
+(Table B.1) are in `configs/final.json` and are applied with `--preset`. Ablations: `--method esd
+--gamma 0` (no JSD weighting) and `--method esd --alpha_init 0` (no distillation).
+
+All 180 reported runs are listed in `jobs/runs/` (training seeds 104–108 on one fixed data split,
+split seed 42): CE and ESD at every label budget (Banking77 k = 1, 2, 4, 8, 16; SST-5 k = 4–128;
+full data), and the five comparison conditions at the validation-selected budgets
+(Banking77 k = 1, SST-5 k = 8).
 
 ## Usage
 
@@ -85,7 +90,8 @@ python -m src.teacher.extract_teacher_signal --dataset banking77
 # or on Eddie: qsub jobs/extract_teacher_signal.sh banking77
 
 python -m src.student.train --method esd --dataset banking77 --k_shot 1 --seed 104 --preset
-# or on Eddie: qsub jobs/train_student.sh --method esd --dataset banking77 --k_shot 1 --seed 104 --preset
+# or on Eddie, one array task per line of a run list:
+qsub -t 1-65 jobs/train_student.sh jobs/runs/esd.txt
 ```
 
 Experiments were run on the Edinburgh Eddie cluster (NVIDIA L40S 48GB) with Python 3.11,

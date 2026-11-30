@@ -1,0 +1,50 @@
+--method cda_ce --dataset banking77 --k_shot 1 --seed 104 --preset
+--method cda_ce --dataset banking77 --k_shot 1 --seed 105 --preset
+--method cda_ce --dataset banking77 --k_shot 1 --seed 106 --preset
+--method cda_ce --dataset banking77 --k_shot 1 --seed 107 --preset
+--method cda_ce --dataset banking77 --k_shot 1 --seed 108 --preset
+--method cda_ce --dataset sst5 --k_shot 8 --seed 104 --preset
+--method cda_ce --dataset sst5 --k_shot 8 --seed 105 --preset
+--method cda_ce --dataset sst5 --k_shot 8 --seed 106 --preset
+--method cda_ce --dataset sst5 --k_shot 8 --seed 107 --preset
+--method cda_ce --dataset sst5 --k_shot 8 --seed 108 --preset
+--method cda_kd --dataset banking77 --k_shot 1 --seed 104 --preset
+--method cda_kd --dataset banking77 --k_shot 1 --seed 105 --preset
+--method cda_kd --dataset banking77 --k_shot 1 --seed 106 --preset
+--method cda_kd --dataset banking77 --k_shot 1 --seed 107 --preset
+--method cda_kd --dataset banking77 --k_shot 1 --seed 108 --preset
+--method cda_kd --dataset sst5 --k_shot 8 --seed 104 --preset
+--method cda_kd --dataset sst5 --k_shot 8 --seed 105 --preset
+--method cda_kd --dataset sst5 --k_shot 8 --seed 106 --preset
+--method cda_kd --dataset sst5 --k_shot 8 --seed 107 --preset
+--method cda_kd --dataset sst5 --k_shot 8 --seed 108 --preset
+--method esd --dataset banking77 --k_shot 1 --seed 104 --preset --alpha_init 0
+--method esd --dataset banking77 --k_shot 1 --seed 104 --preset --gamma 0
+--method esd --dataset banking77 --k_shot 1 --seed 105 --preset --alpha_init 0
+--method esd --dataset banking77 --k_shot 1 --seed 105 --preset --gamma 0
+--method esd --dataset banking77 --k_shot 1 --seed 106 --preset --alpha_init 0
+--method esd --dataset banking77 --k_shot 1 --seed 106 --preset --gamma 0
+--method esd --dataset banking77 --k_shot 1 --seed 107 --preset --alpha_init 0
+--method esd --dataset banking77 --k_shot 1 --seed 107 --preset --gamma 0
+--method esd --dataset banking77 --k_shot 1 --seed 108 --preset --alpha_init 0
+--method esd --dataset banking77 --k_shot 1 --seed 108 --preset --gamma 0
+--method esd --dataset sst5 --k_shot 8 --seed 104 --preset --alpha_init 0
+--method esd --dataset sst5 --k_shot 8 --seed 104 --preset --gamma 0
+--method esd --dataset sst5 --k_shot 8 --seed 105 --preset --alpha_init 0
+--method esd --dataset sst5 --k_shot 8 --seed 105 --preset --gamma 0
+--method esd --dataset sst5 --k_shot 8 --seed 106 --preset --alpha_init 0
+--method esd --dataset sst5 --k_shot 8 --seed 106 --preset --gamma 0
+--method esd --dataset sst5 --k_shot 8 --seed 107 --preset --alpha_init 0
+--method esd --dataset sst5 --k_shot 8 --seed 107 --preset --gamma 0
+--method esd --dataset sst5 --k_shot 8 --seed 108 --preset --alpha_init 0
+--method esd --dataset sst5 --k_shot 8 --seed 108 --preset --gamma 0
+--method kd_original --dataset banking77 --k_shot 1 --seed 104 --preset
+--method kd_original --dataset banking77 --k_shot 1 --seed 105 --preset
+--method kd_original --dataset banking77 --k_shot 1 --seed 106 --preset
+--method kd_original --dataset banking77 --k_shot 1 --seed 107 --preset
+--method kd_original --dataset banking77 --k_shot 1 --seed 108 --preset
+--method kd_original --dataset sst5 --k_shot 8 --seed 104 --preset
+--method kd_original --dataset sst5 --k_shot 8 --seed 105 --preset
+--method kd_original --dataset sst5 --k_shot 8 --seed 106 --preset
+--method kd_original --dataset sst5 --k_shot 8 --seed 107 --preset
+--method kd_original --dataset sst5 --k_shot 8 --seed 108 --preset
