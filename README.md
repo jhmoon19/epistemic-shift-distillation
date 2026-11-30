@@ -144,7 +144,8 @@ docs/             the dissertation
 ## Usage
 
 ```bash
-pip install -r requirements.txt
+pip install -r requirements-cda.txt   # stage 1, in its own environment
+pip install -r requirements.txt       # stages 2-4
 export OPENAI_API_KEY=...   # generation and relabelling
 export HF_TOKEN=...         # Llama-3.3-70B-Instruct (gated)
 
@@ -168,8 +169,10 @@ python -m src.evaluation.benchmark --model teacher --dataset banking77 --out res
 python -m src.analysis.jsd_direction --dataset banking77 --k_shot 1
 ```
 
-Experiments were run on the Edinburgh Eddie cluster (NVIDIA L40S 48GB) with Python 3.11,
-PyTorch 2.5.1 (CUDA 12.1), Transformers 4.46.3 and Datasets 3.1.0.
+Stages 2–4 were run on the Edinburgh Eddie cluster (NVIDIA L40S 48GB) with Python 3.11,
+PyTorch 2.5.1 (CUDA 12.1), Transformers 4.46.3 and Datasets 3.1.0 (`requirements.txt`).
+Stage 1 only calls the OpenAI API and SBERT and was run locally with Python 3.13
+(`requirements-cda.txt`).
 
 ## Results
 

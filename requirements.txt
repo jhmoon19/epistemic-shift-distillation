@@ -1,12 +1,11 @@
+# Stages 2-4: teacher signal, student training, evaluation (Python 3.11, CUDA 12.1)
 torch==2.5.1
 transformers==4.46.3
 datasets==3.1.0
 accelerate==1.1.1
+bitsandbytes==0.44.1
 numpy==1.26.4
+scipy==1.17.1
+pandas==3.0.5
 scikit-learn==1.5.2
-scipy
-pandas
-tqdm
-bitsandbytes
-openai
-sentence-transformers
+tqdm==4.69.1

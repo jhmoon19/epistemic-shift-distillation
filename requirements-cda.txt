@@ -1,0 +1,9 @@
+# Stage 1: CDA generation and relabelling (Python 3.13, run locally)
+openai==2.38.0
+sentence-transformers==5.5.1
+transformers==5.10.2
+torch==2.12.0
+datasets==5.0.0
+numpy==2.4.6
+pandas==3.0.3
+tqdm==4.67.3
