@@ -1,6 +1,11 @@
 pandas
+numpy
+scipy
+tqdm
 datasets
 openai
-tqdm
-torch
 sentence-transformers
+torch
+transformers
+accelerate
+bitsandbytes

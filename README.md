@@ -38,19 +38,34 @@ Datasets: Banking77 (77 intents) and SST-5 (5 sentiment classes).
   grammatical and kept the non-target content; label agreement with the pipeline was
   68.1% (κ = 0.67) for Banking77 and 72.9% (κ = 0.61) for SST-5.
 
-**2. Teacher signal** and **3. Pairwise distillation**: in progress.
+**2. Teacher signal** (`src/teacher/`)
+
+- `extract_teacher_signal.py` runs Llama-3.3-70B-Instruct (4-bit NF4, double quantisation,
+  bf16 compute) as a zero-shot classifier. Instead of decoding, the next-token logits of the
+  class-index tokens are softmax-normalised to give the full class distribution for each
+  original and each variant.
+- The predictive shift of a pair is the Jensen–Shannon divergence between the two
+  distributions (natural log, 0 ≤ JSD ≤ ln 2). Distributions are extracted once and cached.
+- Median pair-level JSD: 0.0042 for Banking77 (63,254 pairs), 0.0126 for SST-5 (20,549 pairs).
+- Run on the Edinburgh Eddie cluster with NVIDIA L40S GPUs (`jobs/eddie/extract_teacher_signal.sh`).
+
+**3. Pairwise distillation**: in progress.
 
 ## Usage
 
 ```bash
 pip install -r requirements.txt
-export OPENAI_API_KEY=...
+export OPENAI_API_KEY=...   # generation and relabelling
+export HF_TOKEN=...         # Llama-3.3-70B-Instruct (gated)
 
 python -m src.cda.build_candidate_pool --dataset banking77 --split train
 python -m src.cda.generate_cda        --dataset banking77 --split train
 python -m src.cda.filter_cda          --dataset banking77 --split train
 python -m src.cda.relabel_cda         --dataset banking77 --split train
 python -m src.cda.label_shift_stats   --dataset banking77 --split train
+
+python -m src.teacher.extract_teacher_signal --dataset banking77
+# or on Eddie: qsub jobs/eddie/extract_teacher_signal.sh banking77
 ```
 
 Seeds per class: Banking77 ≤45 (train) / 3 (test), SST-5 200 (train) / 40 (test).
