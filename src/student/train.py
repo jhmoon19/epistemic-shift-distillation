@@ -114,7 +114,12 @@ def train(args):
     scheduler = get_linear_schedule_with_warmup(optimizer, int(total_steps * args.warmup_ratio), total_steps)
 
     budget = "full" if args.k_shot == 0 else f"k{args.k_shot}"
-    out_dir = Path(args.output_dir) / f"{args.method}_{args.dataset}_{budget}_seed{args.seed}"
+    name = args.method
+    if args.method == "esd" and args.gamma == 0:
+        name += "_gamma0"
+    if args.method in DISTILLATION_METHODS and args.alpha_init == 0:
+        name += "_alpha0"
+    out_dir = Path(args.output_dir) / f"{name}_{args.dataset}_{budget}_seed{args.seed}"
     out_dir.mkdir(parents=True, exist_ok=True)
     print(f"{args.method} | {args.dataset} {budget} | {len(train_split):,} originals -> "
           f"{len(train_data):,} training records | {len(val_split):,} validation")
