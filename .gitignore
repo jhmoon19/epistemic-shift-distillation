@@ -1,0 +1,14 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+.idea/
+.vscode/
+
+# data and checkpoints are not tracked
+data/
+outputs/
+wandb/
+*.pt
+*.safetensors
