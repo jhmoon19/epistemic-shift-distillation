@@ -47,9 +47,26 @@ Datasets: Banking77 (77 intents) and SST-5 (5 sentiment classes).
 - The predictive shift of a pair is the Jensen–Shannon divergence between the two
   distributions (natural log, 0 ≤ JSD ≤ ln 2). Distributions are extracted once and cached.
 - Median pair-level JSD: 0.0042 for Banking77 (63,254 pairs), 0.0126 for SST-5 (20,549 pairs).
-- Run on the Edinburgh Eddie cluster with NVIDIA L40S GPUs (`jobs/eddie/extract_teacher_signal.sh`).
+- Run on the Edinburgh Eddie cluster with NVIDIA L40S GPUs (`jobs/extract_teacher_signal.sh`).
 
-**3. Pairwise distillation**: in progress.
+**3. Student training** (`src/student/`)
+
+NeoBERT (222M, `chandar-lab/NeoBERT`) is fine-tuned with one of five objectives, all on the same
+few-shot splits (CDA-covered originals are sampled first). KD terms use
+KL(teacher_T ‖ student_T)·T², and α and T decay from (α_init, T_init) to (0, 1) on a cosine schedule.
+
+| `--method` | Training data | Objective |
+|---|---|---|
+| `ce` | originals | CE |
+| `kd_original` | originals | CE + α·KD |
+| `cda_ce` | originals and variants as separate examples | CE (variants use reassigned labels) |
+| `cda_kd` | originals and variants as separate examples | CE + α·KD |
+| `esd` | (original, variant) pairs | CE(x) + α·mean[ w · ½(KD(x) + KD(x̃)) ],  w = 1 + γ·JSD |
+
+`losses.py` holds all five objectives; `data.py` builds the splits and the training records;
+`train.py` runs training with early stopping on validation macro-F1. The final hyperparameters
+(Table B.1) are in `configs/final.json` and are applied with `--preset`; the unweighted ablation
+is `--method esd --gamma 0`. Results are reported over seeds 104–108.
 
 ## Usage
 
@@ -65,7 +82,13 @@ python -m src.cda.relabel_cda         --dataset banking77 --split train
 python -m src.cda.label_shift_stats   --dataset banking77 --split train
 
 python -m src.teacher.extract_teacher_signal --dataset banking77
-# or on Eddie: qsub jobs/eddie/extract_teacher_signal.sh banking77
+# or on Eddie: qsub jobs/extract_teacher_signal.sh banking77
+
+python -m src.student.train --method esd --dataset banking77 --k_shot 1 --seed 104 --preset
+# or on Eddie: qsub jobs/train_student.sh --method esd --dataset banking77 --k_shot 1 --seed 104 --preset
 ```
+
+Experiments were run on the Edinburgh Eddie cluster (NVIDIA L40S 48GB) with Python 3.11,
+PyTorch 2.5.1 (CUDA 12.1), Transformers 4.46.3 and Datasets 3.1.0.
 
 Seeds per class: Banking77 ≤45 (train) / 3 (test), SST-5 200 (train) / 40 (test).
