@@ -22,8 +22,9 @@ from pathlib import Path
 
 from tqdm import tqdm
 
+from src.labels import SST5_LABELS
+
 MODEL = "gpt-5.4-mini"
-SST5_LABELS = ["very negative", "negative", "neutral", "positive", "very positive"]
 
 
 class Banking77Labeller:
