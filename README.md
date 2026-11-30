@@ -68,6 +68,8 @@ KL(teacher_T ‖ student_T)·T², and α and T decay from (α_init, T_init) to (
 (Table B.1) are in `configs/final.json` and are applied with `--preset`. Ablations: `--method esd
 --gamma 0` (no JSD weighting) and `--method esd --alpha_init 0` (no distillation).
 
+The 13 data splits used in the dissertation are in `splits/` and are read automatically
+(`--split_seed 42`); `src/student/data.py` regenerates them identically from the teacher cache.
 All 180 reported runs are listed in `jobs/runs/` (training seeds 104–108 on one fixed data split,
 split seed 42): CE and ESD at every label budget (Banking77 k = 1, 2, 4, 8, 16; SST-5 k = 4–128;
 full data), and the five comparison conditions at the validation-selected budgets

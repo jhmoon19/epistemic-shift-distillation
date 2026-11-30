@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "dataset": "sst5",
+  "seed": 42,
+  "k_shot": 4,
+  "train_source_split": "train",
+  "validation_source_split": "validation",
+  "train_indices": [
+    2694,
+    8027,
+    3976,
+    8278,
+    1667,
+    7801,
+    1072,
+    2312,
+    8142,
+    713,
+    6166,
+    3360,
+    8249,
+    7729,
+    880,
+    6320,
+    7676,
+    6776,
+    3088,
+    5125
+  ],
+  "validation_indices": [
+    105,
+    244,
+    450,
+    789,
+    976,
+    394,
+    737,
+    726,
+    747,
+    512,
+    618,
+    702,
+    687,
+    1079,
+    577,
+    791,
+    611,
+    137,
+    401,
+    567
+  ],
+  "class_sampling": {
+    "0": {
+      "train_cda_originals": 4,
+      "train_fallback_originals": 0,
+      "validation_originals": 4
+    },
+    "1": {
+      "train_cda_originals": 4,
+      "train_fallback_originals": 0,
+      "validation_originals": 4
+    },
+    "2": {
+      "train_cda_originals": 4,
+      "train_fallback_originals": 0,
+      "validation_originals": 4
+    },
+    "3": {
+      "train_cda_originals": 4,
+      "train_fallback_originals": 0,
+      "validation_originals": 4
+    },
+    "4": {
+      "train_cda_originals": 4,
+      "train_fallback_originals": 0,
+      "validation_originals": 4
+    }
+  },
+  "teacher_cache_sha256": "d2d63f5bbec18df5e12549a3f935b3461aad240ec9b4acb9126d8802ff115394",
+  "dataset_fingerprints": {
+    "train": "f0cdbf90e82b5777",
+    "validation": "16181d42e502847a",
+    "test": "1296cdf82fff0795"
+  }
+}

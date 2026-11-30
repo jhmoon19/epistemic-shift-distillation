@@ -1,0 +1,712 @@
+{
+  "schema_version": 1,
+  "dataset": "banking77",
+  "seed": 42,
+  "k_shot": 2,
+  "train_source_split": "train",
+  "validation_source_split": "train",
+  "train_indices": [
+    9236,
+    9258,
+    1662,
+    1638,
+    9685,
+    9668,
+    4591,
+    4629,
+    1130,
+    1156,
+    8721,
+    8660,
+    3366,
+    3411,
+    7038,
+    7044,
+    2119,
+    2080,
+    9634,
+    9520,
+    3114,
+    3098,
+    52,
+    20,
+    1093,
+    1103,
+    281,
+    215,
+    1317,
+    1269,
+    2552,
+    2548,
+    3582,
+    3518,
+    460,
+    437,
+    6256,
+    6298,
+    9414,
+    9349,
+    8868,
+    8833,
+    6934,
+    6939,
+    4532,
+    4524,
+    1782,
+    1803,
+    9874,
+    9916,
+    5882,
+    5982,
+    5017,
+    5066,
+    5588,
+    5567,
+    4770,
+    4643,
+    4382,
+    4398,
+    3683,
+    3761,
+    8989,
+    8961,
+    297,
+    375,
+    1382,
+    1362,
+    595,
+    613,
+    7539,
+    7506,
+    880,
+    961,
+    8455,
+    8449,
+    4024,
+    4003,
+    7901,
+    7858,
+    3020,
+    3058,
+    1490,
+    1531,
+    5305,
+    5303,
+    8123,
+    8075,
+    4874,
+    4834,
+    5154,
+    5135,
+    741,
+    841,
+    2009,
+    2006,
+    6086,
+    6089,
+    1688,
+    1755,
+    7351,
+    7347,
+    5824,
+    5676,
+    5452,
+    5471,
+    6751,
+    6768,
+    2893,
+    2941,
+    6233,
+    6205,
+    1871,
+    1868,
+    9085,
+    9084,
+    8012,
+    7965,
+    8587,
+    8547,
+    2314,
+    2300,
+    3230,
+    3178,
+    4321,
+    4261,
+    6310,
+    6413,
+    7203,
+    7274,
+    7601,
+    7614,
+    2828,
+    2863,
+    6720,
+    6661,
+    3972,
+    3975,
+    9850,
+    9833,
+    6499,
+    6554,
+    7716,
+    7739,
+    8184,
+    8179,
+    4207,
+    4150,
+    3780,
+    3880,
+    2493,
+    2368,
+    8246,
+    8238
+  ],
+  "validation_indices": [
+    9282,
+    9335,
+    1574,
+    1598,
+    9707,
+    9726,
+    4550,
+    4560,
+    1173,
+    1170,
+    8686,
+    8662,
+    3333,
+    3435,
+    7134,
+    7118,
+    2120,
+    2195,
+    9637,
+    9595,
+    3124,
+    3153,
+    18,
+    19,
+    1015,
+    1071,
+    181,
+    238,
+    1316,
+    1268,
+    2649,
+    2608,
+    3550,
+    3601,
+    559,
+    527,
+    6255,
+    6259,
+    9393,
+    9377,
+    8869,
+    8851,
+    6945,
+    6987,
+    4494,
+    4462,
+    1788,
+    1816,
+    9891,
+    9933,
+    5964,
+    5973,
+    5051,
+    4956,
+    5616,
+    5639,
+    4812,
+    4722,
+    4387,
+    4377,
+    3665,
+    3756,
+    8951,
+    8958,
+    398,
+    332,
+    1468,
+    1429,
+    734,
+    589,
+    7542,
+    7465,
+    959,
+    905,
+    8396,
+    8375,
+    4053,
+    4060,
+    7919,
+    7811,
+    3066,
+    3034,
+    1543,
+    1520,
+    5353,
+    5315,
+    8095,
+    8096,
+    4887,
+    4833,
+    5181,
+    5132,
+    855,
+    840,
+    2033,
+    1985,
+    6103,
+    6133,
+    1718,
+    1711,
+    7400,
+    7352,
+    5814,
+    5723,
+    5392,
+    5435,
+    6835,
+    6847,
+    2931,
+    2988,
+    6221,
+    6169,
+    1896,
+    1899,
+    9098,
+    9129,
+    7938,
+    7934,
+    8559,
+    8592,
+    2235,
+    2273,
+    3220,
+    3198,
+    4244,
+    4288,
+    6361,
+    6381,
+    7248,
+    7316,
+    7651,
+    7619,
+    2861,
+    2781,
+    6618,
+    6602,
+    3918,
+    3962,
+    9837,
+    9830,
+    6535,
+    6578,
+    7754,
+    7743,
+    8206,
+    8201,
+    4165,
+    4169,
+    3788,
+    3778,
+    2348,
+    2385,
+    8291,
+    8235
+  ],
+  "class_sampling": {
+    "0": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "1": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "2": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "3": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "4": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "5": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "6": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "7": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "8": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "9": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "10": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "11": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "12": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "13": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "14": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "15": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "16": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "17": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "18": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "19": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "20": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "21": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "22": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "23": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "24": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "25": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "26": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "27": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "28": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "29": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "30": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "31": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "32": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "33": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "34": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "35": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "36": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "37": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "38": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "39": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "40": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "41": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "42": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "43": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "44": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "45": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "46": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "47": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "48": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "49": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "50": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "51": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "52": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "53": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "54": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "55": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "56": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "57": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "58": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "59": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "60": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "61": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "62": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "63": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "64": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "65": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "66": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "67": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "68": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "69": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "70": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "71": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "72": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "73": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "74": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "75": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    },
+    "76": {
+      "train_cda_originals": 2,
+      "train_fallback_originals": 0,
+      "validation_originals": 2
+    }
+  },
+  "teacher_cache_sha256": "6b50fd08cdf7d5b9a67a15fb1823adff6f9663c40db749cd37c5bdb71349924a",
+  "dataset_fingerprints": {
+    "train": "be1e7f6d774e25fe",
+    "test": "38345b5a7db3a6dd"
+  }
+}
