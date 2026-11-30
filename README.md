@@ -92,6 +92,21 @@ seeds and compares methods: differences are paired by training seed, with a 95% 
 300 test sentences, and `src/analysis/jsd_direction.py` checks what the JSD weight actually
 rewards (see below).
 
+## Data
+
+The generated data and the teacher signals are on the Hugging Face Hub:
+[jhmoon19/epistemic-shift-distillation](https://huggingface.co/datasets/jhmoon19/epistemic-shift-distillation)
+(CDA variants with reassigned labels, Llama-3.3-70B class distributions and JSD for every
+training pair, and the Generated CDA test sets). With it, training and evaluation can start
+without running stages 1 and 2:
+
+```bash
+hf download jhmoon19/epistemic-shift-distillation --type dataset --local-dir data
+```
+
+`data/samples/` shows all 21 variants of one seed per dataset with their labels, the teacher's
+predictions and the JSD.
+
 ## Usage
 
 ```bash

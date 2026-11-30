@@ -1,0 +1,22 @@
+configuration,seed,variant,seed_label,variant_label,teacher_seed,teacher_variant,jsd
+L1_NEG,the movie is ingenious fun .,The movie is scarcely ingenious fun.,very positive,negative,very positive,positive,0.6924
+L1_NEG,the movie is ingenious fun .,The movie has none of the ingeniously fun energy it promises.,very positive,negative,very positive,negative,0.6931
+L1_NEG,the movie is ingenious fun .,"The movie is ingenious fun, though some scenes contradict that claim.",very positive,positive,very positive,positive,0.6927
+L1_CON,the movie is ingenious fun .,"The movie is ingenious fun only if you enjoy a brisk, playful tone.",very positive,positive,very positive,positive,0.6926
+L1_CON,the movie is ingenious fun .,"The movie is ingenious fun, and a light touch is a prerequisite for appreciating it.",very positive,positive,very positive,positive,0.6261
+L1_CON,the movie is ingenious fun .,"The movie is ingenious fun, reliant on clever ideas and quick pacing.",very positive,positive,very positive,very positive,0.0003
+L1_EPI,the movie is ingenious fun .,The movie appears to be ingenious fun.,very positive,positive,very positive,very positive,0.0428
+L1_EPI,the movie is ingenious fun .,The movie would be ingenious fun.,very positive,positive,very positive,very positive,0.0003
+L1_EPI,the movie is ingenious fun .,It is unlikely that the movie is not ingenious fun.,very positive,positive,very positive,positive,0.365
+L2_NEG_CON,the movie is ingenious fun .,The movie is scarcely dull even if its ingenious fun stays modest.,very positive,positive,very positive,positive,0.6927
+L2_NEG_CON,the movie is ingenious fun .,The movie is ingenious fun only if you find it impossible to resist playful puzzle-box storytelling.,very positive,positive,very positive,positive,0.6474
+L2_NEG_CON,the movie is ingenious fun .,Routine boredom is absent as long as the movie keeps turning its ingenious ideas into fun.,very positive,positive,very positive,very positive,0.0046
+L2_CON_EPI,the movie is ingenious fun .,The movie may be ingenious fun so long as its playful logic appeals to you.,very positive,positive,very positive,positive,0.6927
+L2_CON_EPI,the movie is ingenious fun .,I feel the movie's ingenious fun can depend on a taste for its cleverness.,very positive,positive,very positive,positive,0.6927
+L2_CON_EPI,the movie is ingenious fun .,"I presume the movie is ingenious fun, though that judgment does require a fondness for inventive twists.",very positive,positive,very positive,positive,0.6926
+L2_EPI_NEG,the movie is ingenious fun .,I feel the movie is not ingenious fun.,very positive,negative,very positive,negative,0.6931
+L2_EPI_NEG,the movie is ingenious fun .,The movie is likely barely ingenious fun.,very positive,positive,very positive,positive,0.6927
+L2_EPI_NEG,the movie is ingenious fun .,The movie does appear to offer nothing ingenious or fun.,very positive,negative,very positive,negative,0.6931
+L3_NEG_CON_EPI,the movie is ingenious fun .,It is probable that the movie's ingenious fun is unavailable when it must rely on gimmicks.,very positive,negative,very positive,negative,0.6931
+L3_NEG_CON_EPI,the movie is ingenious fun .,The movie is supposedly nowhere near ingenious fun in the event that its cleverness turns mechanical.,very positive,negative,very positive,negative,0.6931
+L3_NEG_CON_EPI,the movie is ingenious fun .,I presume the movie can nullify its ingenious fun when the laughs are dependent on a single trick.,very positive,negative,very positive,negative,0.6931
