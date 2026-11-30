@@ -1,4 +1,4 @@
-# Epistemic Shift Distillation
+# Epistemic Shift Distillation (ESD)
 
 Code for my MSc dissertation at the University of Edinburgh (Speech and Language Processing, 2026):
 *Epistemic Shift Distillation: Factuality-Guided Counterfactual Data Augmentation with Pairwise
