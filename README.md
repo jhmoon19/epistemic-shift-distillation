@@ -16,6 +16,17 @@ both versions, and the student (NeoBERT) is distilled on the resulting pairs.
 
 Datasets: Banking77 (77 intents) and SST-5 (5 sentiment classes).
 
+**Highlights** (details and confidence intervals under [Results](#results))
+
+- With few labels, ESD beats standard fine-tuning by a wide margin on SST-5 (8 examples per
+  class: macro-F1 22.3 → 40.9) and modestly on Banking77 (up to 4 examples per class).
+- On test sentences that already contain these operators, the 1-shot Banking77 student keeps
+  90.9% of its accuracy, against 77.7% for standard fine-tuning.
+- The 222M student runs about 100× faster than the 70B teacher with 1/45 of the GPU memory,
+  at 60–77% of the teacher's few-shot macro-F1.
+- Weighting pairs by the teacher's shift (JSD) adds nothing measurable; an analysis of why
+  is included.
+
 ## Pipeline
 
 **1. Counterfactual data augmentation** (`src/cda/`)
@@ -26,7 +37,10 @@ Datasets: Banking77 (77 intents) and SST-5 (5 sentiment classes).
 | Operator insertion (L1–L3, 7 configurations) | `generate_cda.py` | 21 candidates per seed |
 | Rule-based filtering | `filter_cda.py` | 63,254 / 20,549 train variants |
 | Relabelling | `relabel_cda.py` | label-shift rate 27.2% / 58.6% |
-| Label-shift statistics | `label_shift_stats.py` | per level / configuration |
+| Label-shift statistics | `label_shift_stats.py` | per level / configuration (`results/cda/`) |
+
+Seeds are sampled per class: Banking77 up to 45 (train) / 3 (test), SST-5 200 (train) / 40 (test),
+i.e. 3,046 / 1,000 training seeds and 231 / 200 test seeds.
 
 - Operator lexicon: `src/cda/operators.py` (NEG 46, CON 22, EPI 32 roots). The same regexes are
   used to exclude sentences that already contain an operator and as the vocabulary for generation.
@@ -65,8 +79,9 @@ KL(teacher_T ‖ student_T)·T², and α and T decay from (α_init, T_init) to (
 
 `losses.py` holds all five objectives; `data.py` builds the splits and the training records;
 `train.py` runs training with early stopping on validation macro-F1. The final hyperparameters
-(Table B.1) are in `configs/final.json` and are applied with `--preset`. Ablations: `--method esd
---gamma 0` (no JSD weighting) and `--method esd --alpha_init 0` (no distillation).
+(dissertation, Table B.1) are in `configs/final.json` and are applied with `--preset`.
+Ablations: `--method esd --gamma 0` (no JSD weighting) and `--method esd --alpha_init 0`
+(no distillation).
 
 The 13 data splits used in the dissertation are in `splits/` and are read automatically
 (`--split_seed 42`); `src/student/data.py` regenerates them identically from the teacher cache.
@@ -101,11 +116,27 @@ training pair, and the Generated CDA test sets). With it, training and evaluatio
 without running stages 1 and 2:
 
 ```bash
-hf download jhmoon19/epistemic-shift-distillation --type dataset --local-dir data
+hf download jhmoon19/epistemic-shift-distillation --repo-type dataset --local-dir data
 ```
 
 `data/samples/` shows all 21 variants of one seed per dataset with their labels, the teacher's
 predictions and the JSD.
+
+## Repository layout
+
+```
+src/cda/          operator lexicon, candidate pool, generation, filtering, relabelling
+src/teacher/      Llama-3.3-70B class distributions and JSD
+src/student/      splits, training records, the five objectives, training loop
+src/evaluation/   evaluation on the three test sets, aggregation, efficiency benchmark
+src/analysis/     what the JSD weight rewards
+prompts/          generation prompts
+configs/          final hyperparameters
+splits/           the 13 data splits used in all runs
+jobs/             Eddie (SGE) job scripts and the run lists of all 180 runs
+results/          per-run metrics, aggregated tables, teacher metrics, efficiency, analysis
+data/samples/     a small sample of the released data
+```
 
 ## Usage
 
@@ -136,8 +167,6 @@ python -m src.analysis.jsd_direction --dataset banking77 --k_shot 1
 
 Experiments were run on the Edinburgh Eddie cluster (NVIDIA L40S 48GB) with Python 3.11,
 PyTorch 2.5.1 (CUDA 12.1), Transformers 4.46.3 and Datasets 3.1.0.
-
-Seeds per class: Banking77 ≤45 (train) / 3 (test), SST-5 200 (train) / 40 (test).
 
 ## Results
 
@@ -219,3 +248,19 @@ whether the teacher's top-1 on the variant matches its reassigned label (mean JS
 
 JSD is high both for correct adaptations and for unwanted shifts, so w = 1 + γ·JSD up-weights
 both. A weight that uses the direction of the shift, not only its size, is the natural next step.
+
+## Citation
+
+```bibtex
+@mastersthesis{moon2026esd,
+  author = {Jinhyun Moon},
+  title  = {Epistemic Shift Distillation: Factuality-Guided Counterfactual Data Augmentation with
+            Pairwise Knowledge Transfer from {LLMs} for Low-Resource Text Classification},
+  school = {University of Edinburgh},
+  year   = {2026},
+  type   = {{MSc} dissertation}
+}
+```
+
+Code is released under the MIT License. The released data carries its own terms (see the
+dataset card).
