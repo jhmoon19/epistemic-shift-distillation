@@ -138,32 +138,24 @@ data/samples/     a small sample of the released data
 docs/             the dissertation
 ```
 
-## Usage
+## Quick start
 
 ```bash
-pip install -r requirements-cda.txt   # stage 1, in its own environment
-pip install -r requirements.txt       # stages 2-4
-export OPENAI_API_KEY=...   # generation and relabelling
-export HF_TOKEN=...         # Llama-3.3-70B-Instruct (gated)
-
-python -m src.cda.build_candidate_pool --dataset banking77 --split train
-python -m src.cda.generate_cda        --dataset banking77 --split train
-python -m src.cda.filter_cda          --dataset banking77 --split train
-python -m src.cda.relabel_cda         --dataset banking77 --split train
-python -m src.cda.label_shift_stats   --dataset banking77 --split train
-
-python -m src.teacher.extract_teacher_signal --dataset banking77
-# or on Eddie: qsub jobs/extract_teacher_signal.sh banking77
+pip install -r requirements.txt
+hf download jhmoon19/epistemic-shift-distillation --repo-type dataset --local-dir data
 
 python -m src.student.train --method esd --dataset banking77 --k_shot 1 --seed 104 --preset
-# or on Eddie, one array task per line of a run list:
-qsub -t 1-65 jobs/train_student.sh jobs/runs/esd.txt
-
 python -m src.evaluation.evaluate --dataset banking77 \
-    --checkpoint outputs/esd_banking77_k1_seed104/best_model --out results/runs/esd_banking77_k1_seed104
+    --checkpoint outputs/esd_banking77_k1_seed104/best_model \
+    --out results/runs/esd_banking77_k1_seed104
 python -m src.evaluation.aggregate
-python -m src.evaluation.benchmark --model teacher --dataset banking77 --out results/efficiency/teacher_banking77.json
 ```
+
+To rebuild the data from scratch, run the scripts in `src/cda/` and `src/teacher/` in the order
+of the Pipeline section (each script's docstring shows its command; stage 1 uses
+`requirements-cda.txt` and `OPENAI_API_KEY`, stage 2 needs `HF_TOKEN` for Llama-3.3-70B).
+On Eddie, the 180 runs are submitted as array jobs, e.g.
+`qsub -t 1-65 jobs/train_student.sh jobs/runs/esd.txt`.
 
 Stages 2–4 were run on the Edinburgh Eddie cluster (NVIDIA L40S 48GB) with Python 3.11,
 PyTorch 2.5.1 (CUDA 12.1), Transformers 4.46.3 and Datasets 3.1.0 (`requirements.txt`).
