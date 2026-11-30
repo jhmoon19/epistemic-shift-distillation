@@ -4,6 +4,8 @@ Code for my MSc dissertation at the University of Edinburgh (Speech and Language
 *Epistemic Shift Distillation: Factuality-Guided Counterfactual Data Augmentation with Pairwise
 Knowledge Transfer from LLMs for Low-Resource Text Classification.*
 
+[Dissertation (PDF)](docs/dissertation.pdf) · [Data on Hugging Face](https://huggingface.co/datasets/jhmoon19/epistemic-shift-distillation)
+
 The idea is to make a small encoder classifier robust to sentences whose meaning is qualified by
 **negation (NEG)**, **conditionals (CON)** or **epistemic modality (EPI)**. Seed sentences are
 minimally edited by inserting one to three of these factuality operators, an LLM teacher scores
@@ -136,6 +138,7 @@ splits/           the 13 data splits used in all runs
 jobs/             Eddie (SGE) job scripts and the run lists of all 180 runs
 results/          per-run metrics, aggregated tables, teacher metrics, efficiency, analysis
 data/samples/     a small sample of the released data
+docs/             the dissertation
 ```
 
 ## Usage
