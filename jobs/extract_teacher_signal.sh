@@ -1,7 +1,7 @@
 #!/bin/sh
 # Teacher signal extraction on Eddie (SGE). Submit from the repository root:
-#   qsub jobs/eddie/extract_teacher_signal.sh banking77   # ~14 h for 3,046 originals
-#   qsub jobs/eddie/extract_teacher_signal.sh sst5        # ~5 h for 1,000 originals
+#   qsub jobs/extract_teacher_signal.sh banking77   # ~14 h for 3,046 originals
+#   qsub jobs/extract_teacher_signal.sh sst5        # ~5 h for 1,000 originals
 #$ -N teacher_signal
 #$ -cwd
 #$ -q gpu

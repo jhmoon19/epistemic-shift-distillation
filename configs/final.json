@@ -1,0 +1,23 @@
+{
+  "_note": "Final hyperparameters (dissertation Table B.1). Few-shot settings are shared across all budgets. ce/cda_ce use the CE settings; kd_original/cda_kd/esd use the ESD settings (gamma is only used by esd; the unweighted ablation is esd with --gamma 0).",
+  "ce": {
+    "banking77": {
+      "few":  {"batch_size": 16, "learning_rate": 7e-5, "patience": 20},
+      "full": {"batch_size": 32, "learning_rate": 2e-5, "patience": 10}
+    },
+    "sst5": {
+      "few":  {"batch_size": 4,  "learning_rate": 2e-6, "patience": 20},
+      "full": {"batch_size": 16, "learning_rate": 2e-5, "patience": 15}
+    }
+  },
+  "esd": {
+    "banking77": {
+      "few":  {"batch_size": 16, "learning_rate": 2e-5, "alpha_init": 1.0, "gamma": 2.0, "temperature_init": 2.0, "patience": 50},
+      "full": {"batch_size": 32, "learning_rate": 4e-5, "alpha_init": 0.5, "gamma": 2.0, "temperature_init": 2.0, "patience": 50}
+    },
+    "sst5": {
+      "few":  {"batch_size": 4, "learning_rate": 1e-5, "alpha_init": 1.0, "gamma": 2.0, "temperature_init": 2.0, "patience": 50},
+      "full": {"batch_size": 8, "learning_rate": 2e-6, "alpha_init": 1.0, "gamma": 2.0, "temperature_init": 2.0, "patience": 50}
+    }
+  }
+}
